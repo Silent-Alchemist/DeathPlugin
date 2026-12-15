@@ -1,0 +1,16 @@
+# Maven build output
+target/
+
+# Archives & compiled artifacts
+*.rar
+*.zip
+*.jar
+
+# IDE & editor files
+.vscode/
+.idea/
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db
