@@ -44,7 +44,7 @@ DeathPlugin adds a configurable currency system for Paper-compatible Minecraft s
 | `/revive <player>` | Pay the configured cost from your own balance to lift an active DeathPlugin ban. |
 | `/exchange` | Sell the registered item stack in your main hand. |
 | `/exchange <item> <amount>` | Buy a registered item. |
-| `/exchangelist` | List exchange items and their unit prices. |
+| `/exchangelist` | Browse exchange items and unit prices in a paginated, read-only GUI (console output remains a text list). |
 | `/deathplugin balance <set\|add\|take> <player> <amount>` | Set, add to, or deduct from a player's balance. |
 | `/deathplugin exchange add <name> <value>` | Register the item in your main hand. |
 | `/deathplugin exchange set <name> <value>` | Change an item's exchange value. |
@@ -76,6 +76,8 @@ The generated `plugins/DeathPlugin/config.yml` contains:
 - `Features.revive.enabled` and `Features.exchange.enabled`: Enable or disable those player systems.
 - `DeathPenalty.banDuration`: Ban duration such as `30m`, `24h`, or `7d`; use `0` or `permanent` for a permanent ban.
 - `Messages`: Player-facing messages and placeholders, including `%money%`, `%player%`, `%amount%`, and `%item%` where applicable.
+
+DeathPlugin ban screens use a dark aqua plugin name, a red heading and a light-red reason. `Messages.ban` supports Minecraft's `&` color and formatting codes, such as `&c` for light red. Existing DeathPlugin bans receive the same formatting on reconnect; other bans are unchanged.
 
 Existing configurations are migrated on startup: old currency wording in player-facing messages (including the playtime message) is replaced with the configured currency name, and legacy playtime milestone `vigor` values are renamed to `amount`. Command aliases (`/essence` and `/essencesend`) are fixed names and do not change with `Currency.name`.
 

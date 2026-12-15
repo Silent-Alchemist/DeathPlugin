@@ -1,9 +1,11 @@
 package com.isilently.deathplugin.commands;
 
 import com.isilently.deathplugin.DeathPlugin;
+import com.isilently.deathplugin.gui.ExchangeMenu;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Map;
@@ -24,6 +26,11 @@ public class ExchangeListCommand implements CommandExecutor {
         }
         if (plugin.getNameMap().isEmpty()) {
             sender.sendMessage(plugin.formatCurrency(plugin.getConfig().getString("Messages.exchangeEmpty")));
+            return true;
+        }
+
+        if (sender instanceof Player) {
+            new ExchangeMenu(plugin).open((Player) sender);
             return true;
         }
 

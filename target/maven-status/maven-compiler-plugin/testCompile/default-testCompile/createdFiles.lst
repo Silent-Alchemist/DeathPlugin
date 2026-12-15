@@ -1,3 +1,5 @@
+com\isilently\deathplugin\utils\BanScreenTest.class
+com\isilently\deathplugin\gui\ExchangeMenuTest.class
 com\isilently\deathplugin\utils\BanDurationTest.class
 com\isilently\deathplugin\utils\PlaytimeMilestoneTest.class
 com\isilently\deathplugin\utils\CurrencyFormatterTest.class

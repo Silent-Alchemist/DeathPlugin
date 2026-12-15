@@ -1,16 +1,20 @@
 package com.isilently.deathplugin.listeners;
 
 import com.isilently.deathplugin.utils.BanDuration;
+import com.isilently.deathplugin.utils.BanScreen;
 import com.isilently.deathplugin.utils.SQLBridge;
-import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
+import org.bukkit.BanEntry;
 import org.bukkit.BanList;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.PlayerDeathEvent;
+import org.bukkit.event.player.PlayerLoginEvent;
 
 import java.time.Instant;
+import java.util.Date;
 
 public class DeathListener implements Listener {
 
@@ -43,11 +47,24 @@ public class DeathListener implements Listener {
         } else {
             sqlBridge.banPlayer(player.getUniqueId(), true);
             player.getInventory().clear();
-            String reason = "[DeathPlugin] " + banMessage;
+            String reason = BanScreen.PREFIX + " " + banMessage;
+            Date expiration = BanDuration.expiration(banDuration, Instant.now());
             Bukkit.getBanList(BanList.Type.NAME).addBan(
-                    player.getName(), reason, BanDuration.expiration(banDuration, Instant.now()),
+                    player.getName(), reason, expiration,
                     "DeathPlugin");
-            player.kick(Component.text(reason));
+            player.kick(BanScreen.format(reason, expiration));
+        }
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onLogin(PlayerLoginEvent event) {
+        if (event.getResult() != PlayerLoginEvent.Result.KICK_BANNED) {
+            return;
+        }
+        BanEntry<?> entry = Bukkit.getBanList(BanList.Type.NAME).getBanEntry(event.getPlayer().getName());
+        if (entry != null && "DeathPlugin".equals(entry.getSource())
+                && entry.getReason() != null && entry.getReason().startsWith(BanScreen.PREFIX)) {
+            event.kickMessage(BanScreen.format(entry.getReason(), entry.getExpiration()));
         }
     }
 }

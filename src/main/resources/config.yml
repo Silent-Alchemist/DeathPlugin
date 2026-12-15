@@ -8,7 +8,7 @@ Currency:
 Messages:
   dailyJoin: 'You got 10 %currency%.'
   death: 'You have lost all your %currency%.'
-  # Used as the reason for bans created by DeathPlugin.
+  # Used as the reason for bans created by DeathPlugin; supports & color codes.
   ban: 'You did not have enough %currency% with you.'
   money: 'You have %money% %currency%.'
   otherMoney: '%player% has %money% %currency%.'

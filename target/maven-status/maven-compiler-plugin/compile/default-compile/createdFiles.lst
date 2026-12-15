@@ -9,9 +9,12 @@ com\isilently\deathplugin\utils\CurrencyFormatter.class
 com\isilently\deathplugin\listeners\VoteListener$1.class
 com\isilently\deathplugin\listeners\VoteListener.class
 com\isilently\deathplugin\commands\ExchangeCommand.class
+com\isilently\deathplugin\gui\ExchangeMenu$Listener.class
 com\isilently\deathplugin\listeners\DeathListener.class
+com\isilently\deathplugin\gui\ExchangeMenu.class
 com\isilently\deathplugin\listeners\JoinListener.class
 com\isilently\deathplugin\commands\DeathMoneyCommand.class
 com\isilently\deathplugin\commands\DeathMoneySendCommand.class
 com\isilently\deathplugin\utils\PlaytimeMilestone.class
 com\isilently\deathplugin\commands\DeathPluginCommand.class
+com\isilently\deathplugin\utils\BanScreen.class

@@ -6,6 +6,7 @@ import com.isilently.deathplugin.commands.DeathPluginCommand;
 import com.isilently.deathplugin.commands.ExchangeCommand;
 import com.isilently.deathplugin.commands.ExchangeListCommand;
 import com.isilently.deathplugin.commands.ReviveCommand;
+import com.isilently.deathplugin.gui.ExchangeMenu;
 import com.isilently.deathplugin.listeners.DeathListener;
 import com.isilently.deathplugin.listeners.JoinListener;
 import com.isilently.deathplugin.listeners.PlaytimeListener;
@@ -174,6 +175,7 @@ public final class DeathPlugin extends JavaPlugin {
                         formatCurrency(getConfig().getString("Messages.ban")),
                         getConfig().getString("DeathPenalty.banDuration", "24h")),
                 this);
+        getServer().getPluginManager().registerEvents(new ExchangeMenu.Listener(this), this);
 
         if (isFeatureEnabled("playtime")) {
             playtimeListener = new PlaytimeListener(
