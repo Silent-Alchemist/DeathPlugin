@@ -1,27 +1,43 @@
 name: DeathPlugin
 version: '${project.version}'
-main: de.neko.deathplugin.DeathPlugin
-api-version: 1.19
-authors: [ neko ]
+main: com.isilently.deathplugin.DeathPlugin
+api-version: '1.21'
+authors: [ isilently ]
 website: https://github.com/Meowar1
+softdepend: [ Votifier, NuVotifier ]
 commands:
   deathmoney:
-    usage: /<command>
+    usage: /<command> [Player]
     aliases:
-      - vigor
+      - essence
   deathmoneysend:
     usage: /<command> [Player] [Amount]
     aliases:
-      - vigorsend
+      - essencesend
   revive:
     usage: /<command> [Player]
-    permission: deathplugin.revive
   exchange:
-    usage: /<command> [Material] [Amount]
+    usage: /<command> [Item] [Amount]
   exchangelist:
     usage: /<command>
-  addexchangeitem:
-    usage: /<command> [Name] [Value]
+  deathplugin:
+    usage: /<command> <balance|exchange|unban>
     aliases:
-      - aei
-    permission: deathplugin.addexchangeitem
+      - dp
+permissions:
+  deathplugin.admin:
+    description: Grants all DeathPlugin administration permissions.
+    default: op
+    children:
+      deathplugin.admin.balance: true
+      deathplugin.admin.exchange: true
+      deathplugin.admin.unban: true
+  deathplugin.admin.balance:
+    description: Allows manually changing player currency balances.
+    default: op
+  deathplugin.admin.exchange:
+    description: Allows adding, editing, and removing exchange items.
+    default: op
+  deathplugin.admin.unban:
+    description: Allows manually overriding server bans.
+    default: op
