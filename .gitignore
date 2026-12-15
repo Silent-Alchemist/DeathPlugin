@@ -7,7 +7,6 @@ target/
 *.jar
 
 # IDE & editor files
-.vscode/
 .idea/
 *.iml
 
