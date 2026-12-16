@@ -30,7 +30,7 @@ DeathPlugin adds a configurable currency system for Paper-compatible Minecraft s
    mvn package
    ```
 
-3. Copy `target/DeathPlugin-1.0.jar` to the server's `plugins` directory.
+3. Copy `target/DeathPlugin-2.0.0.jar` to the server's `plugins` directory.
 4. Start the server once, then edit `plugins/DeathPlugin/config.yml` and configure the `SQL` connection.
 5. Restart the server to apply configuration changes. Install and configure NuVotifier as well if vote rewards are enabled.
 
@@ -69,7 +69,7 @@ The generated `plugins/DeathPlugin/config.yml` contains:
 
 - `SQL`: MySQL URL, username, and password. The database named in the URL must already exist.
 - `Currency.name`: The display name used for the currency. Defaults to `essence`; messages can use `%currency%` to insert it.
-- `Money`: Daily join reward, vote reward, death penalty, revive cost, and whether death removes the entire balance.
+- `Money`: Daily join reward, vote reward, death penalty, revive cost, and whether death removes the entire balance. `loseAll` defaults to `false`.
 - `Features.voting.enabled`: Enable vote rewards. `cooldown` is the fallback duration; `siteCooldowns` can override it for each NuVotifier service name. Cooldowns are per player **and** per service. Set a cooldown to `0` to reward every delivered vote for that service.
 - `Features.dailyJoin.enabled`: Enable daily join rewards. `minimumConsecutiveMinutes` sets how long a player must remain online after joining; `0` grants the reward immediately. Leaving before the requirement is met cancels the pending reward.
 - `Features.playtime.enabled`: Enable daily playtime milestones. Each `minutes` threshold awards its configured `amount` once per calendar day. For example, the default milestones award 1 at 15, 30, and 45 minutes and 3 at 60 minutes (6 total by one hour).
@@ -81,6 +81,6 @@ DeathPlugin ban screens use a dark aqua plugin name, a red heading and a light-r
 
 Existing configurations are migrated on startup: old currency wording in player-facing messages (including the playtime message) is replaced with the configured currency name, and legacy playtime milestone `vigor` values are renamed to `amount`. Command aliases (`/essence` and `/essencesend`) are fixed names and do not change with `Currency.name`.
 
-Vote service names must match the names NuVotifier sends; configured site names are matched without regard to case. A vote is rewarded when NuVotifier delivers its event to the server—the plugin does not independently verify votes with voting websites. Server owners should check their existing config before changing it: starting the plugin creates the config, but does not overwrite an existing one.
+Vote service names must match the names NuVotifier sends; configured site names are matched without regard to case. A vote is rewarded when NuVotifier delivers its event to the server—the plugin does not independently verify votes with voting websites. Server owners should check their existing config before changing it: starting the plugin creates the config, but does not overwrite an existing one. In particular, existing configurations that have `Money.loseAll: true` must be changed manually to `false` to use the new default behavior.
 
 Exchange item definitions are saved in `plugins/DeathPlugin/items.yml` and can be managed with the admin exchange subcommands.

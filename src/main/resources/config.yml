@@ -34,7 +34,7 @@ Messages:
   exchangeMaxBalance: 'Your %currency% balance is at its maximum; no items were exchanged.'
   exchangeInvalidAmount: 'Enter a positive amount that has a valid total price.'
 Money:
-  loseAll: true
+  loseAll: false
   death: 100
   dailyJoin: 10
   vote: 10

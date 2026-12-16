@@ -1,5 +1,6 @@
 # Maven build output
 target/
+/src/test/
 
 # Archives & compiled artifacts
 *.rar
